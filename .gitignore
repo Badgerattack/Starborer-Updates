@@ -1,0 +1,8 @@
+*
+!/.gitignore
+!/README.md
+!/.github/
+!/.github/workflows/
+!/.github/workflows/release.yml
+!/latest.txt
+!/Starborer.sbu

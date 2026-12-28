@@ -1,0 +1,24 @@
+name: Publish signed update
+on:
+  push:
+    branches: [main]
+    paths: [latest.txt]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Publish encrypted game asset
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -eu
+          version=$(head -n1 latest.txt | tr -d '\r')
+          [[ "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]
+          test "$(sha256sum Starborer.sbu | cut -d' ' -f1)" = "$(sed -n '2p' latest.txt | tr -d '\r')"
+          gh release create "v$version" latest.txt Starborer.sbu --target "$GITHUB_SHA" --title "Starborer v$version" --notes "Signed, encrypted Windows test update. Open your Starborer launcher to install."

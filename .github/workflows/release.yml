@@ -20,5 +20,6 @@ jobs:
           set -eu
           version=$(head -n1 latest.txt | tr -d '\r')
           [[ "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]
+          if [ -f Starborer.sbu.00 ]; then cat Starborer.sbu.[0-9][0-9] > Starborer.sbu; fi
           test "$(sha256sum Starborer.sbu | cut -d' ' -f1)" = "$(sed -n '2p' latest.txt | tr -d '\r')"
           gh release create "v$version" latest.txt Starborer.sbu --target "$GITHUB_SHA" --title "Starborer v$version" --notes "Signed, encrypted Windows test update. Open your Starborer launcher to install."
